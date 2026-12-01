@@ -11,3 +11,6 @@ The [residual graph](genome_residuals.pdf) shows the five largest gaps between o
 For each additional million base pairs, the model predicts about 811 more protein-coding sequences (slope = 811.1). Genome size explains 96.6% of the variation in protein-coding sequence counts across the 30 genomes in this sample (R² = 0.966).
 
 Project website: [Does genome size predict gene count?](https://steckaadara-ui.github.io/advanced-math-project/)
+
+## Data source
+The [dataset](Bacterial_genomes.xlsx) contains 30 bacterial genomes. For each species or strain, it lists the genome size in base pairs and the number of protein-coding sequences. The workbook cites this [Oxford Academic table](https://academic.oup.com/view-large/111099390) as its source.
