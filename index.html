@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does genome size predict gene count?</title>
+  <style>
+    body {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font: 18px/1.6 system-ui, sans-serif;
+      color: #203040;
+    }
+    h1, h2 { line-height: 1.2; }
+    h2 { margin-top: 2rem; }
+    a { color: #075e72; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Advanced Mathematics · Data analysis in Python</p>
+    <h1>Does genome size predict gene count?</h1>
+    <p>I studied 30 bacterial genomes to see how well genome size, measured
+      in millions of base pairs, predicts the number of protein-coding
+      sequences. I also looked at which genomes differed most from the
+      model’s predictions.</p>
+
+    <h2>1. What does the regression line tell us?</h2>
+    <p>Each dot represents one genome. The slope of the fitted line is
+      811.1: for each additional million base pairs, the model predicts
+      about 811 more protein-coding sequences. The model explains 96.6%
+      of the variation in sequence counts in this sample (R² = 0.966).</p>
+    <p><a href="genome_regression.pdf">View the regression graph (PDF)</a></p>
+
+    <h2>2. Where does the prediction miss?</h2>
+    <p>For each genome, I subtracted the predicted count from the actual
+      count. This difference is called a residual. I ranked the genomes
+      by the size of that difference, then plotted the five largest gaps.</p>
+    <p><em>Escherichia coli</em> had about 800 more protein-coding sequences
+      than predicted, while <em>Candidatus Sodalis pierantonius</em> had
+      about 1,450 fewer. Genome size captures the overall trend well, but
+      it does not determine the exact count for an individual genome.</p>
+    <p><a href="genome_residuals.pdf">View the five largest prediction gaps (PDF)</a></p>
+
+    <h2>Data and code</h2>
+    <p><a href="Bacterial_genomes.xlsx">Download the dataset (Excel)</a> ·
+      <a href="https://github.com/steckaadara-ui/advanced-math-project/blob/main/bacterial_genome_analysis.ipynb">Read the Python notebook</a></p>
+  </main>
+</body>
+</html>
