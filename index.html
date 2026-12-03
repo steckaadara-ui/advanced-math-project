@@ -1,51 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Does genome size predict gene count?</title>
+  <title>Genome size and gene count | Advanced Mathematics</title>
   <style>
-    body {
-      max-width: 760px;
-      margin: 40px auto;
-      padding: 0 20px;
-      font: 18px/1.6 system-ui, sans-serif;
-      color: #203040;
+    :root {
+      --paper: #f8f6ef;
+      --ink: #172f2c;
+      --muted: #50635c;
+      --line: #c9d2c7;
+      --green: #165648;
+      --mint: #d7edce;
     }
-    h1, h2 { line-height: 1.2; }
-    h2 { margin-top: 2rem; }
-    a { color: #075e72; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 17px/1.65 system-ui, sans-serif;
+    }
+    main { width: min(1050px, 90%); margin: auto; }
+    header, footer {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 20px 0; border-bottom: 1px solid var(--line);
+    }
+    .label, header, footer {
+      font: 700 .76rem/1.5 system-ui, sans-serif;
+      letter-spacing: .09em; text-transform: uppercase;
+    }
+    .label { color: var(--green); margin: 0 0 12px; }
+    h1, h2, .number, .formula {
+      font-family: Georgia, serif; font-weight: 400;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.03;
+      letter-spacing: -.05em; margin: 0 0 22px;
+    }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.12; margin: 0 0 18px; }
+    p { margin: 0 0 14px; }
+    a { color: var(--green); text-underline-offset: 4px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #ba620c; outline-offset: 4px; }
+    .hero {
+      display: grid; grid-template-columns: 1.25fr 1fr;
+      gap: clamp(24px, 6vw, 74px); align-items: center; padding: 54px 0;
+    }
+    .intro { font-size: 1.12rem; color: var(--muted); }
+    .figure { background: var(--ink); color: white; padding: 28px; border-radius: 16px; }
+    .figure .label, .number { color: var(--mint); }
+    .number { display: block; font-size: clamp(3.2rem, 7vw, 5rem); line-height: 1.1; }
+    .figure label { display: block; margin-top: 20px; }
+    input[type=range] { width: 100%; accent-color: var(--mint); cursor: pointer; }
+    .scale { display: flex; justify-content: space-between; font-size: .78rem; }
+    .section {
+      display: grid; grid-template-columns: 135px 1fr; gap: 24px;
+      border-top: 1px solid var(--line); padding: 32px 0;
+    }
+    .section > .label { padding-top: 5px; }
+    .section > div { max-width: 760px; min-width: 0; }
+    .formula {
+      background: #e7eee2; border-left: 4px solid var(--green);
+      padding: 15px 20px; font-size: clamp(1.2rem, 3vw, 1.65rem);
+    }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { padding: 10px 0; text-align: left; border-bottom: 1px solid var(--line); }
+    th:last-child, td:last-child { text-align: right; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+    footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); }
+    @media (max-width: 720px) {
+      .hero, .section { grid-template-columns: 1fr; gap: 14px; }
+      .hero { padding: 32px 0; }
+      .section { padding: 24px 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <p>Advanced Mathematics · Data analysis in Python</p>
-    <h1>Does genome size predict gene count?</h1>
-    <p>I studied 30 bacterial genomes to see how well genome size, measured
-      in millions of base pairs, predicts the number of protein-coding
-      sequences. I also looked at which genomes differed most from the
-      model’s predictions.</p>
+<main>
+  <header>
+    <span>Advanced Mathematics</span>
+    <span>§ 3.3 · Separable equations</span>
+  </header>
 
-    <h2>1. What does the regression line tell us?</h2>
-    <p>Each dot represents one genome. The slope of the fitted line is
-      811.1: for each additional million base pairs, the model predicts
-      about 811 more protein-coding sequences. The model explains 96.6%
-      of the variation in sequence counts in this sample (R² = 0.966).</p>
-    <p><a href="genome_regression.pdf">View the regression graph (PDF)</a></p>
+  <section class="hero">
+    <div>
+      <p class="label">A study of 30 bacterial genomes</p>
+      <h1>Twice the genome,<br>twice the genes?</h1>
+      <p class="intro">Almost. In my sample, a genome twice as large has
+        about <strong>1.90 times</strong> the predicted number of
+        protein-coding sequences. I used a separable differential equation
+        to find that factor.</p>
+    </div>
 
-    <h2>2. Where does the prediction miss?</h2>
-    <p>For each genome, I subtracted the predicted count from the actual
-      count. This difference is called a residual. I ranked the genomes
-      by the size of that difference, then plotted the five largest gaps.</p>
-    <p><em>Escherichia coli</em> had about 800 more protein-coding sequences
-      than predicted, while <em>Candidatus Sodalis pierantonius</em> had
-      about 1,450 fewer. Genome size captures the overall trend well, but
-      it does not determine the exact count for an individual genome.</p>
-    <p><a href="genome_residuals.pdf">View the five largest prediction gaps (PDF)</a></p>
+    <div class="figure">
+      <p class="label">Explore the fitted model</p>
+      <output class="number" id="factor" for="size">1.90×</output>
+      <p>the predicted protein-coding sequence count</p>
+      <label for="size">Genome size relative to baseline:
+        <strong id="multiple">2.0×</strong></label>
+      <input id="size" type="range" min="1" max="3" step="0.1" value="2">
+      <div class="scale"><span>Same size</span><span>Triple the size</span></div>
+    </div>
+  </section>
 
-    <h2>Data and code</h2>
-    <p><a href="Bacterial_genomes.xlsx">Download the dataset (Excel)</a> ·
-      <a href="https://github.com/steckaadara-ui/advanced-math-project/blob/main/bacterial_genome_analysis.ipynb">Read the Python notebook</a></p>
-  </main>
+  <section class="section">
+    <p class="label">01 / Derivation</p>
+    <div>
+      <h2>From a rate of change to a prediction</h2>
+      <p>Let <i>S</i> be genome size in millions of base pairs and
+        <i>G</i> the predicted number of protein-coding sequences.
+        I assume that a 1% difference in genome size corresponds to
+        approximately a <i>k</i>% difference in predicted count.</p>
+      <p class="formula">dG/dS = kG/S</p>
+      <p>Separating the variables gives <strong>dG/G = k dS/S</strong>.
+        Integrating gives <strong>ln G = k ln S + b</strong>.
+        Exponentiating gives the power model
+        <strong>G(S) = CS<sup>k</sup></strong>, where C = e<sup>b</sup>.</p>
+      <p>I estimated <strong>k = 0.9247</strong> by fitting a line to the
+        logarithms of size and count. When comparing two genome sizes,
+        the constant C cancels:</p>
+      <p class="formula">G(2S) / G(S) = 2<sup>k</sup> ≈ 1.8982</p>
+      <p>So the model predicts an <strong>89.8% increase</strong> for a
+        genome twice the size. This compares different genomes; it does
+        not describe one bacterium growing over time.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="label">02 / Comparison</p>
+    <div>
+      <h2>Which model came closer?</h2>
+      <p>My straight-line model predicted about <strong>811 additional
+        sequences per million extra base pairs</strong> and explained
+        96.6% of the variation in this sample (R² = 0.966). To compare
+        both models in the original units, I calculated the average
+        absolute gap between each prediction and its observed count.</p>
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Mean absolute error</th></tr></thead>
+        <tbody>
+          <tr><td>Straight line</td><td><strong>296.0 sequences</strong></td></tr>
+          <tr><td>Power model</td><td>319.1 sequences</td></tr>
+        </tbody>
+      </table>
+      <p>The straight line was closer by about 23 sequences on average.
+        The power model answers a different question particularly clearly:
+        how predicted count changes when genome size is multiplied by a
+        given factor. Both models were evaluated on the same genomes used
+        to fit them.</p>
+      <a href="genome_regression.pdf">View the straight-line regression graph (PDF)</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="label">03 / Residuals</p>
+    <div>
+      <h2>Where did the straight line miss?</h2>
+      <p>A residual is the observed count minus the predicted count.
+        <i>Escherichia coli</i> had about <strong>800 more</strong>
+        protein-coding sequences than the straight line predicted, while
+        <i>Candidatus Sodalis pierantonius</i> had about
+        <strong>1,450 fewer</strong>. Genome size captures the overall
+        pattern, but genomes of similar size can still differ in gene count.</p>
+      <a href="genome_residuals.pdf">View the five largest prediction gaps (PDF)</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="label">04 / Materials</p>
+    <div>
+      <h2>Data and calculations</h2>
+      <div class="links">
+        <a href="Bacterial_genomes.xlsx">Download the dataset (Excel)</a>
+        <a href="https://github.com/steckaadara-ui/advanced-math-project/blob/main/bacterial_genome_analysis.ipynb">Read the Python notebook</a>
+      </div>
+    </div>
+  </section>
+  <footer><span>Advanced Mathematics</span><span>Genome size &amp; gene count</span></footer>
+</main>
+<script>
+  const slider = document.getElementById("size");
+  function updateFigure() {
+    const m = Number(slider.value);
+    document.getElementById("multiple").textContent = m.toFixed(1) + "×";
+    document.getElementById("factor").textContent = (m ** 0.9247).toFixed(2) + "×";
+  }
+  slider.addEventListener("input", updateFigure);
+  updateFigure();
+</script>
 </body>
 </html>
